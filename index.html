@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tahad International — Study Abroad, Simplified</title>
+<title>Tahad International Education— Study Abroad, Simplified</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -612,6 +612,23 @@
     .search-field { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
     .search-btn { padding: 1rem; }
   }
+  .logo img { height: 44px; width: auto; vertical-align: middle; margin-right: 0.6rem; }
+  .cta-section { scroll-margin-top: 0; }
+  .enq { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; text-align: left; }
+  .enq label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+  .enq input, .enq select, .enq textarea {
+    font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; width: 100%;
+    background: var(--white); color: var(--text-dark);
+    border: 1px solid transparent; border-radius: 2px;
+  }
+  .enq :focus-visible { outline: 3px solid var(--gold); }
+  .enq .full { grid-column: 1 / -1; }
+  .enq [name="_honey"] { display: none; }
+  #enq-status { color: var(--gold-light); min-height: 1.6em; }
+  @media (max-width: 580px) { .enq { grid-template-columns: 1fr; } }
+  .nav-logo { width: 72px; height: 72px; flex: none; margin-left: 1.5rem; }
+  .nav-links { margin-left: auto; }
+  @media (max-width: 580px) { .nav-logo { width: 56px; height: 56px; } }
 </style>
 </head>
 <body>
@@ -624,8 +641,9 @@
     <li><a href="#universities">Universities</a></li>
     <li><a href="#how-it-works">How It Works</a></li>
     <li><a href="#testimonials">Stories</a></li>
-    <li><a href="#" class="nav-cta">Get Started</a></li>
+    <li><a href="#enquiry" class="nav-cta">Enquire now</a></li>
   </ul>
+  <img class="nav-logo" src="logo.png" alt="Tahad International logo">
 </nav>
 
 <!-- HERO -->
@@ -639,7 +657,7 @@
       <p class="hero-desc">Tahad International connects ambitious students with top universities across 40+ countries. Free counselling, visa support, and end-to-end application assistance.</p>
       <div class="hero-actions">
         <a href="#destinations" class="btn-primary">Explore Programs</a>
-        <a href="#how-it-works" class="btn-outline">See How It Works</a>
+        <a href="#enquiry" class="btn-outline">Enquire now</a>
       </div>
     </div>
     <div class="hero-right">
@@ -744,7 +762,7 @@
         <option>Law</option>
       </select>
     </div>
-    <button class="search-btn">Search Programs →</button>
+    <button class="search-btn" onclick="location.hash='enquiry'">Search Programs →</button>
   </div>
 </div>
 
@@ -996,15 +1014,23 @@
 </section>
 
 <!-- CTA -->
-<section class="cta-section">
+<section class="cta-section" id="enquiry">
   <div class="cta-inner">
     <div class="section-label" style="color: var(--gold);">Start Today</div>
     <h2 class="section-title" style="color: var(--white); margin-bottom: 1rem;">Ready to <em style="color: var(--gold-light);">begin your journey?</em></h2>
     <p class="section-desc" style="color: rgba(255,255,255,0.5); margin-bottom: 2rem;">Get a free profile assessment and shortlist from our counsellors — no commitment required.</p>
-    <div class="cta-form">
-      <input type="email" placeholder="Enter your email address">
-      <button>Get Free Counselling →</button>
-    </div>
+    <form class="enq" id="enq">
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Preferred country<select name="country">
+        <option>Not sure yet</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>Ireland</option><option>New Zealand</option>
+      </select></label>
+      <label class="full">Your question<textarea name="message" rows="3"></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn-primary full">Send enquiry</button>
+      <p class="full" id="enq-status" role="status"></p>
+    </form>
     <div class="cta-trust">
       <span class="cta-trust-item">100% Free Service</span>
       <span class="cta-trust-item">No Hidden Charges</span>
@@ -1018,7 +1044,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="logo">Tahad <span>International</span></a>
+        <a href="#" class="logo"><img src="logo.png" alt="" onerror="this.remove()">Tahad <span>International</span></a>
         <p class="footer-tagline">Helping ambitious students access world-class education globally.</p>
         <div style="margin-top:1.2rem; display:flex; flex-direction:column; gap:0.55rem;">
           <div style="display:flex; gap:0.6rem; align-items:flex-start; font-size:0.82rem; color:rgba(255,255,255,0.38); font-weight:300; line-height:1.6;">
@@ -1064,7 +1090,7 @@
           <li><a href="#">Our Counsellors</a></li>
           <li><a href="#">Careers</a></li>
           <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="#enquiry">Contact Us</a></li>
           <li><a href="#">Privacy Policy</a></li>
         </ul>
       </div>
@@ -1092,6 +1118,31 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
+
+  const form = document.getElementById('enq');
+  const note = document.getElementById('enq-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    note.textContent = 'Sending...';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data._subject = 'New website enquiry';
+      const res = await fetch('https://formsubmit.co/ajax/tahadinternationaleducation@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== 'true') throw new Error();
+      form.reset();
+      note.textContent = 'Thank you. We have your enquiry and will contact you soon.';
+    } catch {
+      note.textContent = 'Your enquiry was not sent. Please call +91 98913 03654.';
+    }
+    btn.disabled = false;
+  });
 </script>
 </body>
 </html>
