@@ -629,13 +629,14 @@
   .nav-logo { width: 72px; height: 72px; flex: none; margin-left: 1.5rem; }
   .nav-links { margin-left: auto; }
   @media (max-width: 580px) { .nav-logo { width: 56px; height: 56px; } }
+  @media (max-width: 580px) { nav .logo { font-size: 1.15rem; } }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#" class="logo">Tahad <span>International</span></a>
+  <a href="#" class="logo">Tahad <span>International</span> Education</a>
   <ul class="nav-links">
     <li><a href="#destinations">Destinations</a></li>
     <li><a href="#universities">Universities</a></li>
@@ -643,7 +644,7 @@
     <li><a href="#testimonials">Stories</a></li>
     <li><a href="#enquiry" class="nav-cta">Enquire now</a></li>
   </ul>
-  <img class="nav-logo" src="logo.png" alt="Tahad International logo">
+  <img class="nav-logo" src="logo.png" alt="Tahad International Education logo">
 </nav>
 
 <!-- HERO -->
@@ -654,7 +655,7 @@
     <div class="hero-left">
       <div class="hero-badge">Trusted by 150,000+ students worldwide</div>
       <h1>Your dream degree<br>is <em>one step</em> away</h1>
-      <p class="hero-desc">Tahad International connects ambitious students with top universities across 40+ countries. Free counselling, visa support, and end-to-end application assistance.</p>
+      <p class="hero-desc">Tahad International Education connects ambitious students with top universities across 40+ countries. Free counselling, visa support, and end-to-end application assistance.</p>
       <div class="hero-actions">
         <a href="#destinations" class="btn-primary">Explore Programs</a>
         <a href="#enquiry" class="btn-outline">Enquire now</a>
@@ -970,7 +971,7 @@
     <div class="section-header centered reveal">
       <div class="section-label">Student Stories</div>
       <h2 class="section-title">What our students say</h2>
-      <p class="section-desc">Real stories from real students who made their dream a reality with Tahad International.</p>
+      <p class="section-desc">Real stories from real students who made their dream a reality with Tahad International Education.</p>
     </div>
     <div class="testi-grid">
       <div class="testi-card reveal reveal-delay-1">
@@ -1000,7 +1001,7 @@
       <div class="testi-card reveal reveal-delay-3">
         <div class="testi-uni">TU Munich, Germany</div>
         <div class="testi-quote">"</div>
-        <p class="testi-text">Germany seemed complicated for Indian students — language requirements, blocked account, everything. Tahad International handled it all. I started my Master's in Robotics debt-free.</p>
+        <p class="testi-text">Germany seemed complicated for Indian students — language requirements, blocked account, everything. Tahad International Education handled it all. I started my Master's in Robotics debt-free.</p>
         <div class="testi-author">
           <div class="testi-avatar" style="background: #5A2010;">NK</div>
           <div>
@@ -1044,12 +1045,12 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="logo"><img src="logo.png" alt="" onerror="this.remove()">Tahad <span>International</span></a>
+        <a href="#" class="logo"><img src="logo.png" alt="" onerror="this.remove()">Tahad <span>International</span> Education</a>
         <p class="footer-tagline">Helping ambitious students access world-class education globally.</p>
         <div style="margin-top:1.2rem; display:flex; flex-direction:column; gap:0.55rem;">
           <div style="display:flex; gap:0.6rem; align-items:flex-start; font-size:0.82rem; color:rgba(255,255,255,0.38); font-weight:300; line-height:1.6;">
             <span style="color:var(--gold); margin-top:2px;">📍</span>
-            <span>201, Tahad International, Mehadipatnam,<br>Hyderabad, Telangana, India 500028</span>
+            <span>201, Tahad International Education, Mehadipatnam,<br>Hyderabad, Telangana, India 500028</span>
           </div>
           <div style="display:flex; gap:0.6rem; align-items:center; font-size:0.82rem; color:rgba(255,255,255,0.38); font-weight:300;">
             <span style="color:var(--gold);">📞</span>
@@ -1086,7 +1087,7 @@
       <div>
         <div class="footer-col-title">Company</div>
         <ul class="footer-links">
-          <li><a href="#">About Tahad International</a></li>
+          <li><a href="#">About Tahad International Education</a></li>
           <li><a href="#">Our Counsellors</a></li>
           <li><a href="#">Careers</a></li>
           <li><a href="#">Blog</a></li>
@@ -1096,7 +1097,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Tahad International. All rights reserved.</span>
+      <span>© 2025 Tahad International Education. All rights reserved.</span>
       <div class="footer-socials">
         <a class="footer-social" href="#">in</a>
         <a class="footer-social" href="#">ig</a>
@@ -1127,15 +1128,16 @@
     btn.disabled = true;
     note.textContent = 'Sending...';
     try {
-      const data = Object.fromEntries(new FormData(form));
-      data._subject = 'New website enquiry';
-      const res = await fetch('https://formsubmit.co/ajax/tahadinternationaleducation@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      });
-      const out = await res.json();
-      if (!res.ok || String(out.success) !== 'true') throw new Error();
+      const data = new FormData(form);
+      if (!data.get('_honey')) {
+        const ids = { name: '262628419', phone: '1451879742', email: '1404497003', country: '981739948', message: '1381508672' };
+        const body = new URLSearchParams();
+        for (const [field, id] of Object.entries(ids)) body.append('entry.' + id, data.get(field));
+        // Google does not let the page read the reply, so only network errors are caught
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSfCo90TQVH0r1mlKaKgsATFjG-Cqv3DBf7LcXSd25RQe3TI9A/formResponse', {
+          method: 'POST', mode: 'no-cors', body
+        });
+      }
       form.reset();
       note.textContent = 'Thank you. We have your enquiry and will contact you soon.';
     } catch {
